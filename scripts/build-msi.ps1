@@ -93,6 +93,11 @@ Write-Host "Version:`t" $VERSION
 $BUILT_PATH         = "OpenRGB Windows 64-bit\*"
 $WORKING_PATH       = "OpenRGB Windows MSI Installer\"
 
+if(-not (Test-Path $WORKING_PATH))
+{
+    New-Item -ItemType Directory -Path $WORKING_PATH -Force | Out-Null
+}
+
 if(Test-Path $BUILT_PATH)
 {
     Copy-Item -Path $BUILT_PATH -Destination $WORKING_PATH -Recurse -Force
